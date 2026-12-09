@@ -1,6 +1,6 @@
 #!/bin/bash
 
-for number in {1...15}
+for number in {1..15}
 do
     echo $number
 done
