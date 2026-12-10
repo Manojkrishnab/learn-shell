@@ -5,11 +5,11 @@ user_id=$(id -u)
 logs_folder="/var/logs/shell-practice"
 logs_file="${logs_folder}/${0}.log"
 
-#Defining colors
-RED="\e[31m"
-GREEN="\e[32m"
-YELLOW="\e[33m"
-NO_COLOR="\e[0m"
+# Defining colors
+RED=$'\e[31m'
+GREEN=$'\e[32m'
+YELLOW=$'\e[33m'
+NO_COLOR=$'\e[0m'
 
 if [[ ${user_id} -ne 0 ]]; then
     echo -e "${RED}Please run this script as root${NO_COLOR}"
@@ -25,7 +25,7 @@ validate(){
         echo -e "${2}..${RED}FAILED${NO_COLOR}" | tee -a $logs_file
         exit 1
     else
-        echo "${2}..${GREEN}SUCCESS${NO_COLOR}" | tee -a $logs_file
+        echo -e "${2}..${GREEN}SUCCESS${NO_COLOR}" | tee -a $logs_file
     fi
 }
 
@@ -37,6 +37,6 @@ do
         dnf install $package -y &>> $logs_file
         validate $? "Installing ${package}"
     else
-        echo "${package} already installed...${YELLOW}SKIPPING${NO_COLOR}"
+        echo -e "${package} already installed...${YELLOW}SKIPPING${NO_COLOR}"
     fi
 done
