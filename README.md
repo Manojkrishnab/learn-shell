@@ -24,6 +24,9 @@ A progressive series of Bash shell scripting exercises, covering core concepts f
 | `16-loops.sh` | for loop (skip if installed) | Improves `15-loops.sh` by checking `dnf list installed` before attempting installation. |
 | `17-colors.sh` | Colored output | Adds ANSI color codes (RED, GREEN, YELLOW) to `validate` output and status messages. |
 | `18-set.sh` | set -e & trap | Uses `set -e` to exit on error and `trap ... ERR` to report the failing line and command. |
+| `19-set.sh` | set -e, trap & colored package install | Combines `set -e`, `trap ... ERR`, ANSI colors, sudo check, logging, and a loop that skips already-installed packages. |
+| `20-script-1.sh` | Script sourcing | Demonstrates variable sharing between scripts using `source` — sets `present_country` and sources `21-script-2.sh`. |
+| `21-script-2.sh` | Sourced script | Companion to `20-script-1.sh`; reads `$present_country` exported via `source` and prints its own PID. |
 
 ## Concepts Covered
 
@@ -40,6 +43,7 @@ A progressive series of Bash shell scripting exercises, covering core concepts f
 - **Exit codes** — `$?`, `exit 1`, defensive scripting
 - **Error handling** — `set -e`, `trap ... ERR`
 - **Colored output** — ANSI escape codes
+- **Script sourcing** — sharing variables across scripts with `source`
 
 ## Running a Script
 
